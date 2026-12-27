@@ -1,12 +1,18 @@
-
 import os
+import lolka
 
-BOT_TOKEN = os.getenv("BOT_TOKEN")
+TOKEN = os.getenv("BOT_TOKEN")
 
-if not BOT_TOKEN:
+if not TOKEN:
     raise RuntimeError("Не задан BOT_TOKEN")
 
-print("Music-bot запущен!")
+bot = lolka.Bot()
+
+@bot.event
+async def on_ready():
+    print(f"Music-bot запущен: {bot.user}")
+
+bot.run(TOKEN)
 
 /play [название] — включить музыку
 /pause — пауза
